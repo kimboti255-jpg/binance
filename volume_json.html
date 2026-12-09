@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+ <html>
+ <head>
+	 <title>Untitled</title>
+	 <meta charset="UTF-8"/>
+	 <link rel="stylesheet" href="" type="text/css"/>
+ </head>
+	 <body>
+	<span id="data-screen"></span>
+	 </body>
+	 <script>
+	 // 1. Taja URL ya WebSocket ya Binance
+const endpoint = "wss://127.0.0.1:3050/volume/live";
+
+// 2. Fungua muunganisho (Connection) wa WebSocket
+const socket = new WebSocket(endpoint);
+
+// 3. Tukio la kufunguka kwa muunganisho
+socket.onopen = function(event) {
+    console.log("Muunganisho umefanikiwa!");
+    document.getElementById("data-screen").innerText = "Tumefanikiwa kuunganisha! Inapakia data...";
+};
+
+// 4. Tukio la kupokea data
+socket.onmessage = function(event) {
+    let rawData = event.data;
+    let jsonData = JSON.parse(rawData);
+    
+
+    // Onyesha data iliyochujwa kwenye HTML screen
+    document.getElementById("data-screen").innerText = JSON.stringify(jsonData, null, 2);
+};
+
+// 5. Tukio la kutokea kwa hitilafu (Error)
+socket.onerror = function(error) {
+    console.error("Kuna tatizo limetokea: ", error);
+    document.getElementById("data-screen").innerText = "Hitilafu imetokea kwenye muunganisho!";
+};
+
+// 6. Tukio la kufungwa kwa muunganisho
+socket.onclose = function(event) {
+    console.log("Muunganisho umefungwa.");
+}; 
+</script>
+ </html>
