@@ -4,7 +4,6 @@
   "main": "oi.js",
   "scripts": {
     "start": "node oi.js"
-    "start": "node oi_runner.js"
   },
   "dependencies": {
     "express": "^4.19.2",
