@@ -1,13 +1,7 @@
 {
   "name": "whale_orders",
   "version": "1.0.0",
-  "main": "oi.js",
+  "main": "signals.js",
   "scripts": {
-    "start": "node oi.js"
-  },
-  "dependencies": {
-    "express": "^4.19.2",
-    "sqlite3": "^5.1.7",
-    "ws": "^8.16.0"
+    "start": "node signals.js"
   }
-}
