@@ -5,3 +5,4 @@
   "scripts": {
     "start": "node signals.js"
   }
+}
